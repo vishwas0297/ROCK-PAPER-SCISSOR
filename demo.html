@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rock Paper Scissors Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Rock Paper Scissors</h1>
+    <div class="options">
+      <button class="option-btn" data-choice="rock">🪨<br>Rock</button>
+      <button class="option-btn" data-choice="paper">📄<br>Paper</button>
+      <button class="option-btn" data-choice="scissors">✂️<br>Scissors</button>
+    </div>
+    <div class="choices" id="resultChoices" style="display:none;">
+      <div class="player-choice">
+        <span>You</span>
+        <span class="choice-emoji" id="playerEmoji"></span>
+      </div>
+      <div class="vs">VS</div>
+      <div class="computer-choice">
+        <span>Computer</span>
+        <span class="choice-emoji" id="computerEmoji"></span>
+      </div>
+    </div>
+    <div class="result" id="resultText"></div>
+    <button class="reset-btn" id="resetBtn" style="display:none;">Play Again?</button>
+    <div class="info">
+      Rock beats ✂️<br>
+      Paper beats 🪨<br>
+      ✂️ beats 📄<br>
+      If both choose the same: Draw!
+    </div>
+  </div>
+  <script>
+    const choices = {
+      rock: {emoji: '🪨', beats: 'scissors'},
+      paper: {emoji: '📄', beats: 'rock'},
+      scissors: {emoji: '✂️', beats: 'paper'}
+    };
+    const optionBtns = document.querySelectorAll('.option-btn');
+    const resultText = document.getElementById('resultText');
+    const resultChoices = document.getElementById('resultChoices');
+    const playerEmoji = document.getElementById('playerEmoji');
+    const computerEmoji = document.getElementById('computerEmoji');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function play(playerChoice) {
+      const computerChoice = Object.keys(choices)[Math.floor(Math.random()*3)];
+      playerEmoji.textContent = choices[playerChoice].emoji;
+      computerEmoji.textContent = choices[computerChoice].emoji;
+      resultChoices.style.display = "";
+
+      let result;
+      if(playerChoice === computerChoice) {
+        result = "draw";
+      } else if(choices[playerChoice].beats === computerChoice) {
+        result = "win";
+      } else {
+        result = "lose";
+      }
+      if(result==="win") resultText.textContent = "You Win!";
+      if(result==="lose") resultText.textContent = "You Lose!";
+      if(result==="draw") resultText.textContent = "Draw!";
+      resultText.className = "result " + result;
+      disableOptions();
+      resetBtn.style.display = "";
+    }
+
+    function disableOptions() {
+      optionBtns.forEach(btn => btn.disabled = true);
+    }
+    function enableOptions() {
+      optionBtns.forEach(btn => btn.disabled = false);
+    }
+    function resetGame() {
+      playerEmoji.textContent = "";
+      computerEmoji.textContent = "";
+      resultChoices.style.display = "none";
+      resultText.textContent = "";
+      resetBtn.style.display = "none";
+      enableOptions();
+    }
+
+    optionBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        play(btn.dataset.choice);
+      });
+    });
+    resetBtn.addEventListener('click', resetGame);
+  </script>
+</body>
+</html>
